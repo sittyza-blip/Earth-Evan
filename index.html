@@ -11,7 +11,7 @@
    IDEA: หน้าหนังสือพิมพ์สรุปประจำสัปดาห์ + แผนที่เส้นทางเรียน
    PICTURE: เส้นทาง 5 สถานี จากเริ่มต้นถึงขั้นสูง แต่ละสถานีคือกลุ่มคู่มือ
    COLOUR and TYPE: ขาว หมึกเข้ม แดง #e3120b สเลท #2e6f8e พื้นฟ้าซีด / Source Serif + Noto Sans Thai
-   LAYOUT: หัวเรื่องเต็มกว้าง แผนที่ใต้หัว แล้ว band สรุป คู่มือ คลิป ข้อควรระวัง */
+   LAYOUT: หัวเรื่องเต็มกว้าง แผนที่ใต้หัว แล้ว band สรุป คู่มือ โฟลเดอร์ย่อย คลิป ข้อควรระวัง */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#d4dde2,#2a3a43)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -20,9 +20,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans T
 .wrap{max-width:1180px;margin:0 auto}
 .tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 12px}
 h1{font:600 clamp(32px,5vw,50px)/1.32 "Source Serif 4","Noto Sans Thai",serif;margin:14px 0 10px;text-wrap:balance}
-h2{font:700 clamp(24px,3vw,32px)/1.2 "Noto Sans Thai",sans-serif;margin:0 0 6px;text-wrap:balance}
-h3{font-size:18px;margin:0 0 4px;line-height:1.35}
-.lede{font-size:18px;color:var(--mute);max-width:62ch;margin:0}
+h2{font:700 clamp(24px,3vw,32px)/1.3 "Noto Sans Thai",sans-serif;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px;line-height:1.4}
+.lede{font-size:18px;color:var(--mute);max-width:66ch;margin:0}
 .meta{font-size:14px;color:var(--mute);margin-top:12px}
 a{color:var(--slate)}
 .nav{display:flex;gap:18px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);font-size:15px;overflow-x:auto;white-space:nowrap;background:var(--bg)}
@@ -32,13 +32,20 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 .fig{position:relative;min-height:300px;margin-top:22px;background:var(--panel)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .panel{background:var(--panel)}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.grid{display:grid;gap:22px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .card{border-top:2px solid var(--ink);padding-top:12px}
 .card p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
 .card ul{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+.card li{margin:2px 0}
 .tag{font-size:13px;color:var(--slate);font-weight:600}
+details{margin-top:10px;border:1px solid var(--rule);background:var(--bg)}
+summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:15px;color:var(--slate);min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details[open] summary{border-bottom:1px solid var(--rule)}
+details .in{padding:6px 12px 12px}
+details .in ul{padding-left:20px;margin:6px 0}
 .big{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
-.big div b{display:block;font:600 22px/1.3 "Noto Sans Thai",sans-serif;margin-bottom:4px}
+.big div b{display:block;font:600 21px/1.35 "Noto Sans Thai",sans-serif;margin-bottom:4px}
 .big div{border-top:1px solid var(--rule);padding-top:12px}
 .stage{margin-top:34px}
 .stage>h3{font-size:20px;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
@@ -49,7 +56,10 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 .warn{border-left:4px solid var(--red);padding:12px 16px;background:var(--panel);margin-top:18px}
 .foot{font-size:14px;color:var(--mute)}
 .foot ul{padding-left:20px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border:1px solid var(--rule);margin-left:6px;color:var(--mute);white-space:nowrap}
+.pill.risk{border-color:var(--red);color:var(--red)}
 @media(max-width:600px){body{font-size:16px}.ch{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -58,14 +68,14 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
  <div class="wrap">
   <span class="tab">สรุปให้อ่านง่าย</span>
   <h1>ชุดคู่มือการลงทุน by Earth ทั้งหมด ย่อเหลือหน้าเดียว</h1>
-  <p class="lede">รวมสาระจาก 19 คู่มือ PDF ในโฟลเดอร์ Google Drive และคลิปยาว 3 ชั่วโมงของ Earthh Evans (เพจ Invest Hub) เรียงเป็นเส้นทาง เริ่มจากศูนย์ไปจนถึงการประเมินมูลค่าหุ้น</p>
-  <p class="meta">สรุปเมื่อ 28 พ.ย. 2026 · เนื้อหาต้นฉบับแจกฟรีเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน</p>
-  <div class="fig" id="mapfig" role="img" aria-label="แผนที่เส้นทางเรียน 5 สถานี"><svg id="map"></svg></div>
+  <p class="lede">สรุปคู่มือ PDF 19 เล่มในโฟลเดอร์หลัก ไฟล์ในโฟลเดอร์ย่อยอีก 8 โฟลเดอร์ และคลิปยาว 3 ชั่วโมงของ Earthh Evans (เพจ Invest Hub) เรียงเป็นเส้นทางตั้งแต่เริ่มจากศูนย์จนถึงการประเมินมูลค่าหุ้น แต่ละเล่มกด “อ่านสรุปละเอียด” เพื่อดูประเด็นสำคัญ ตัวเลข และเช็กลิสต์</p>
+  <p class="meta">อัปเดต 29 พ.ย. 2026 · เนื้อหาต้นฉบับแจกฟรีเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน</p>
+  <div class="fig" role="img" aria-label="แผนที่เส้นทางเรียน 5 สถานี"><svg id="map"></svg></div>
  </div>
 </header>
 
 <nav class="nav">
- <a href="#tldr">สรุป 1 นาที</a><a href="#path">เส้นทางอ่านคู่มือ</a><a href="#video">สรุปคลิป</a><a href="#careful">ข้อควรระวัง</a><a href="#src">ลิงก์ต้นฉบับ</a>
+ <a href="#tldr">สรุป 1 นาที</a><a href="#path">คู่มือ 19 เล่ม</a><a href="#subs">โฟลเดอร์ย่อย</a><a href="#video">สรุปคลิป</a><a href="#careful">ข้อควรระวัง</a><a href="#src">ลิงก์ต้นฉบับ</a>
 </nav>
 
 <section class="band panel" id="tldr">
@@ -77,13 +87,21 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 
 <section class="band" id="path">
  <div class="wrap">
-  <h2>เส้นทางอ่านคู่มือ 5 สถานี</h2>
+  <h2>คู่มือ 19 เล่ม เรียงเป็น 5 สถานี</h2>
   <p class="lede">อ่านไล่ตามลำดับ แต่ละสถานีเป็นฐานของสถานีถัดไป กดชื่อคู่มือเพื่อเปิดไฟล์ใน Drive</p>
   <div id="stages"></div>
  </div>
 </section>
 
-<section class="band panel" id="video">
+<section class="band panel" id="subs">
+ <div class="wrap">
+  <h2>โฟลเดอร์ย่อย 8 โฟลเดอร์มีอะไร</h2>
+  <p class="lede">ส่วนใหญ่เป็นสไลด์คอร์ส เครื่องมือ และซีรีส์เสริม บางไฟล์เป็นวิดีโอหรือใหญ่เกินกว่าจะเปิดดูในเบราว์เซอร์ได้ ระบุไว้ในแต่ละโฟลเดอร์</p>
+  <div class="grid" id="sublist" style="margin-top:20px"></div>
+ </div>
+</section>
+
+<section class="band" id="video">
  <div class="wrap">
   <h2>สรุปคลิป “คู่มือการลงทุน หุ้น ETF อ่านงบ ประเมิน Valuation จบในคลิปเดียว”</h2>
   <p class="lede">คลิปยาวราว 2 ชม. 54 นาที กดเวลาเพื่อกระโดดไปช่วงนั้นใน YouTube</p>
@@ -91,23 +109,22 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
  </div>
 </section>
 
-<section class="band" id="careful">
+<section class="band panel" id="careful">
  <div class="wrap">
   <h2>ข้อควรระวังก่อนเอาไปใช้</h2>
   <div class="grid" id="cw" style="margin-top:16px"></div>
-  <div class="warn">ตัวเลขผลตอบแทนในคลิปและคู่มือ (เช่น ผลตอบแทนย้อนหลังของ Bitcoin, QQQ, SMH) เป็นข้อมูลอดีต ไม่การันตีอนาคต ผู้เขียนเองก็ระบุว่าเป็นเนื้อหาเพื่อการศึกษา ก่อนลงทุนจริงควรเช็กงบล่าสุด ค่าธรรมเนียม และกฎภาษีปัจจุบันเสมอ</div>
+  <div class="warn">ตัวเลขผลตอบแทนในคลิปและคู่มือ (เช่น backtest ของ Bitcoin, QQQ, SMH หรือพอร์ตตัวอย่าง) เป็นข้อมูลอดีตหรือค่าสมมติเพื่อการสอน ไม่การันตีอนาคต ผู้เขียนเองก็ระบุว่าเป็นเนื้อหาเพื่อการศึกษา ก่อนลงทุนจริงควรเช็กงบล่าสุด ค่าธรรมเนียม และกฎภาษีปัจจุบันเสมอ</div>
  </div>
 </section>
 
-<footer class="band panel foot" id="src">
+<footer class="band foot" id="src">
  <div class="wrap">
   <h2 style="font-size:22px">ลิงก์ต้นฉบับ</h2>
   <ul>
    <li><a href="https://drive.google.com/drive/folders/165Kgfqwml_Gs4O2hsCNLaVBzinYYRyLD">โฟลเดอร์ Google Drive: ชุดคู่มือการลงทุน by Earth</a></li>
    <li><a href="https://youtu.be/4f4iFuIJ2GU">คลิป YouTube ของ EarthhEvans</a></li>
   </ul>
-  <p>ในโฟลเดอร์ยังมีโฟลเดอร์ย่อยอีก 8 โฟลเดอร์ที่หน้านี้ไม่ได้สรุปเนื้อหาข้างใน: <span id="subs"></span></p>
-  <p>หน้านี้เป็นสรุปเพื่อการศึกษา เนื้อหาและลิขสิทธิ์ต้นฉบับเป็นของ Earthh Evans ซึ่งแจกฟรีและห้ามจำหน่าย</p>
+  <p>หน้านี้เป็นสรุปเพื่อการศึกษา เนื้อหาและลิขสิทธิ์ต้นฉบับเป็นของ Earthh Evans ซึ่งแจกฟรีและห้ามจำหน่าย ท้ายเล่มส่วนใหญ่ผู้เขียนเปิดรับการสนับสนุนแบบสมัครใจเพื่อดูแลแมวจร</p>
  </div>
 </footer>
 
@@ -115,43 +132,99 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 {
 const D='https://drive.google.com/file/d/', F='https://drive.google.com/drive/folders/';
 const tl=[
- ['เตรียมตัวก่อนลงทุน','รายรับต้องเหลือหลังหักรายจ่าย (FCF เป็นบวก) มีเงินสำรองฉุกเฉินกับประกัน และปิดหนี้ดอกเบี้ยสูงก่อน'],
- ['เวลาสำคัญกว่าจังหวะ','ดอกเบี้ยทบต้นต้องใช้เวลา DCA สม่ำเสมอให้ผลใกล้เคียงกับการพยายามจับจังหวะในระยะยาว'],
- ['เข้าใจธุรกิจก่อนดูกราฟ','เริ่มจากพื้นฐานและงบการเงิน ค่อยเรียนเทคนิคทีหลัง ไม่ซื้อหุ้นเพราะเห็นคนอื่นกำไร'],
- ['หุ้นดี ≠ หุ้นถูก','ต้องดูทั้งคุณภาพกิจการและราคาที่จ่าย ใช้ Forward PE, PEG, Reverse DCF เช็กว่าแพงเกินไหม'],
- ['กระจายเสี่ยงให้จริง','ถือ S&P 500 + Nasdaq + Semiconductor ไม่ใช่การกระจาย เพราะเป็นหุ้นเทคชุดเดียวกัน ต้องดู correlation'],
- ['คุมความเสี่ยงเป็นระบบ','กำหนดขนาดการลงทุน รู้ Max Drawdown ที่ใจรับไหว และ rebalance ตามกฎ ไม่ใช่ตามอารมณ์']
+ ['เตรียมตัวก่อนลงทุน','รายรับต้องเหลือหลังหักรายจ่าย มีเงินสำรองฉุกเฉินกับประกัน ปิดหนี้ดอกเบี้ยสูงก่อน และใช้สิทธิลดหย่อนภาษีให้เต็ม'],
+ ['เวลาสำคัญกว่าจังหวะ','เริ่มช้า 5 ปีอาจทำให้ปลายทางต่างกันหลายล้าน DCA สม่ำเสมอให้ผลใกล้กับการพยายามจับจังหวะในระยะยาว'],
+ ['เข้าใจธุรกิจก่อนดูกราฟ','อ่านงบให้เป็น ดูว่ากำไรมาจากธุรกิจหลัก เกิดซ้ำได้ และแปลงเป็นเงินสดได้จริง แล้วค่อยใช้เทคนิคช่วยหาจังหวะ'],
+ ['หุ้นดี ≠ หุ้นถูก','ทุก multiple ต้องอ่านคู่ตัวแปรขับเคลื่อน ใช้ Forward PE, PEG และ Reverse DCF เช็กว่าราคาคาดหวังการเติบโตเกินจริงไหม'],
+ ['กระจายเสี่ยงให้จริง','S&P 500 + Nasdaq + Semiconductor คือหุ้นเทคชุดเดียวกัน ต้องกระจายตามแหล่งที่มาของความเสี่ยง เช่น บอนด์ ทอง ตลาดอื่น'],
+ ['คุมความเสี่ยงเป็นระบบ','ขาดทุน 50% ต้องกำไร 100% ถึงจะคืนทุน จึงต้องกำหนดเพดานต่อตัวและต่อธีม รู้ Max Drawdown ที่ใจรับไหว และ rebalance ตามกฎ']
 ];
 const stages=[
  {n:'1',t:'เริ่มจากศูนย์ วางรากฐานการเงิน',items:[
-  ['13H79WQqrCtoY-A6VRJ3i_vnmpp5Gfkg9','การลงทุน 101','40 หน้า',['ดอกเบี้ยทบต้นและเงินเฟ้อ เหตุผลที่ต้องลงทุน','มีเงินเหลือเดือนละ 3,000 ก็เริ่มได้ รู้จักหุ้น กองทุน ETF ทอง บอนด์ BTC','จัดพอร์ต All-Terrain, DCA vs Lump Sum, ลดหย่อนภาษี RMF/ThaiESG, ใจนิ่งตอนตลาดร่วง']],
-  ['1E8eZkdHsRswdyXJB18C-e388x8omK8fu','แผนที่ความมั่งคั่ง (Wealth Roadmap)','31 หน้า · 12 ด่าน',['ด่าน 0 สุขภาพคือทุนชีวิต (Human Capital)','FCF ต้องเป็นบวก มีเงินสำรองและประกันก่อน ฆ่าหนี้ดอกสูง ใช้สิทธิภาษีให้เต็ม','สาย ETF/ปันผล/Growth และ checklist ก่อนกดซื้อ']]
+  ['13H79WQqrCtoY-A6VRJ3i_vnmpp5Gfkg9','การลงทุน 101','40 หน้า · 14 บท',
+   ['เหตุผลที่ต้องลงทุน: ดอกเบี้ยทบต้นและเงินเฟ้อ','เงินน้อยก็เริ่มได้ รู้จักหุ้น กองทุน ETF ทอง บอนด์ BTC REIT','จัดพอร์ต ลดหย่อนภาษี ปันผล และใจนิ่งตอนตลาดร่วง'],
+   ['ตัวอย่างในเล่ม: คนที่เริ่มเร็วกว่า 5 ปีใส่เงินมากกว่าแค่ราว 3 แสนบาท แต่ปลายทางมีเงินมากกว่าราว 4 ล้าน','เงินเฟ้อราว 3% ต่อปีกินเงินเงียบๆ เป้าหมายคือผลตอบแทนหลังหักเงินเฟ้อ (real return)','กองทุน Active ส่วนใหญ่ชนะดัชนีไม่ได้หลังหักค่าธรรมเนียมในระยะยาว','พอร์ต All-Terrain 3 ระดับ (Conservative / Balanced / Growth) และ rebalance ปีละครั้งหรือเมื่อสัดส่วนเบี่ยงจากเป้า','ความเสี่ยงไม่เท่ากับน้ำหนักเงิน: BTC 5–10% ของเงินอาจกินความเสี่ยงรวมของพอร์ตถึง 30–48%','กฎเอาตัวรอด: ไม่ทุ่มตัวเดียว ไม่กู้มาลง ลงเฉพาะเงินที่เสียได้','งานวิจัย Vanguard: ลงก้อนเดียวชนะ DCA ราว 2 ใน 3 ของเวลา แต่ DCA ช่วยเรื่องวินัยและใจ','ลดหย่อนภาษี (RMF/ThaiESG) คือการลดฐานเงินได้ ไม่ได้เงินคืนเต็มจำนวนที่ซื้อ','อยากได้ปันผล 20,000 บาทต่อเดือนที่ yield 3% ต้องมีเงินต้นราว 8 ล้านบาท','บทสำคัญที่สุดคือบทตลาดร่วง: ขายตอนตกใจคือกับดัก ดัชนีกว้างฟื้นเสมอในอดีต แต่หุ้นรายตัวอาจไม่ฟื้น']],
+  ['1E8eZkdHsRswdyXJB18C-e388x8omK8fu','แผนที่ความมั่งคั่ง (Wealth Roadmap)','31 หน้า · 12 ด่าน',
+   ['เริ่มจากสุขภาพและรู้จักตัวเอง ก่อนเลือกสินทรัพย์','FCF ต้องเป็นบวก มีเกราะป้องกัน ฆ่าหนี้ดอกสูง ใช้สิทธิภาษี','ปิดท้ายด้วย checklist ก่อนกดซื้อและแผน 30 วัน'],
+   ['ด่าน 0 สุขภาพ: Human Capital ของคนอายุ 28 เงินเดือน 4 หมื่น มีค่าราว 15 ล้านบาท ใหญ่กว่าพอร์ตหลายเท่า','ด่าน 1 KYC ตัวเอง · ด่าน 2 กระแสเงินสดต่อเดือนต้องเป็นบวก ถ้าติดลบห้ามลงทุน','ด่าน 3 เงินสำรอง + ประกัน · ด่าน 4 ตั้งเป้าหมายก่อน แล้วเป้าหมายจะกำหนดสินทรัพย์','ด่าน 5 บัตรเครดิตดอก 20%+ ไม่มีหุ้นไหนชนะ ให้ลิสต์หนี้แล้วปิดตัวดอกสูงก่อน','ด่าน 6 SSF/RMF คือผลตอบแทนที่การันตีจากภาษี (กฎเปลี่ยนได้ ต้องเช็กทุกปี)','ด่าน 7–9 ETF หลัก (VT, VOO, QQQ, SMH, SCHD), สายปันผลต้องคิด Net Yield หลังภาษี, สายเติบโตใช้กรอบ 5 มิติ + PEG','ภาษีเงินได้จากต่างประเทศ: กฎเริ่ม 1 ม.ค. 2024 สำหรับผู้อยู่ไทย 180 วันขึ้นไปที่นำเงินเข้าประเทศ','ด่าน 10 ระบบสำคัญกว่าจังหวะ · ด่าน 11 เพิ่มรายได้คือเร่งทุกอย่าง · ด่าน 12 checklist ก่อนกดซื้อ']]
  ]},
  {n:'2',t:'อ่านงบการเงินให้เป็น',items:[
-  ['1Y7nMFIs5HSIYq3HWVdtEqfvNDTTydmhq','อ่านงบการเงิน 101','15 หน้า',['งบดุล งบกำไรขาดทุน งบกระแสเงินสด และความเชื่อมโยงของทั้ง 3 งบ','วัดคุณภาพด้วย ROIC, ROCE, Reinvestment, SGR','จับ red flag และการตกแต่งกำไร']],
-  ['18DnocI8padlPKzSfFWv9deeo9gAxZFGi','Financial Ratios & Key Metrics','24 หน้า',['กลุ่มอัตราส่วน: กำไร การเติบโต มูลค่า หนี้สิน กระแสเงินสด','PEG, Forward PE, EV/EBITDA, FCF, SBC, Share dilution','อ่านแยกตาม sector + case study NVIDIA, AAPL, PDD']]
+  ['1Y7nMFIs5HSIYq3HWVdtEqfvNDTTydmhq','อ่านงบการเงิน 101','15 หน้า',
+   ['งบดุล งบกำไรขาดทุน งบกระแสเงินสด และการเชื่อมกันของทั้ง 3 งบ','วัดคุณภาพธุรกิจด้วย ROIC, ROCE, Reinvestment, SGR','จับ red flag และการตกแต่งกำไร'],
+   ['งบการเงินตอบ 3 คำถาม: บริษัทมีอะไร หาเงินจากไหน และเปลี่ยนเป็นกำไรกับเงินสดได้จริงไหม','กำไรที่ดีต้องมี 3 ชั้น: มาจากธุรกิจหลัก เกิดซ้ำได้ และแปลงเป็นเงินสดได้','ถ้าปันผลหรือซื้อหุ้นคืนมาจากการกู้ ไม่ใช่จากธุรกิจหลัก ต้องถามว่ายั่งยืนไหม','แยก Growth CapEx (ลงทุนขยาย) กับ Maintenance CapEx (ลงทุนเพื่อรักษาของเดิม)','ปรับตัวเลขก่อนประเมินมูลค่า: มอง SBC เป็นต้นทุนจริง ดู R&D บางส่วนเป็นการลงทุน และอย่ามองข้าม Goodwill','กรอบอ่านงบใช้งานจริง: โมเดลธุรกิจ → งบดุล → งบกำไรขาดทุน → กระแสเงินสด → คุณภาพ → มูลค่า','มีภาคขยายเรื่องอ่านงบตามประเภทอุตสาหกรรม และเคสอ่านงบทั้งระบบ (Costco)']],
+  ['18DnocI8padlPKzSfFWv9deeo9gAxZFGi','Financial Ratios & Key Metrics','24 หน้า · 10 บท',
+   ['กลุ่มอัตราส่วน: กำไร การเติบโต มูลค่า หนี้สิน กระแสเงินสด และตัวชี้วัดขั้นสูง','อ่านแยกตาม sector + case study NVIDIA, AAPL, PDD','Workflow 5 ขั้นและ cheat sheet'],
+   ['หุ้นดี ≠ หุ้นถูก: ซื้อหุ้นดีในราคาแพงก็ขาดทุนได้','เกณฑ์ตาม sector: Tech/SaaS gross margin > 70%, FCF > 15% · Semi gross > 50%, ROIC > 15% · ธนาคาร ROE > 12%, ROA > 1%','กับดัก: ROE สูงอาจมาจากหนี้หรือการซื้อหุ้นคืน (ให้ดู ROIC ด้วย), P/E ต่ำอาจเพราะเสี่ยงสูงหรือกำไรกำลังพัง','Workflow 5 ขั้น: คัดกรอง (รายได้โต > 15%, gross margin > 40%, D/E < 1) → ความสามารถทำกำไร → หนี้สิน → มูลค่า → ปัจจัยเชิงคุณภาพ','Scorecard 5 หมวด หมวดละ 20 คะแนน: กำไร, เติบโต, มูลค่า, งบดุล, คุณภาพ','Cheat sheet: PEG < 1, Interest Coverage > 5 เท่า, Quick Ratio > 1, CFO/Net Income ≥ 1, Net Debt/EBITDA < 2 เท่า','แหล่งข้อมูล: Seeking Alpha, StockAnalysis, Finviz, AlphaSpread, Macrotrends']]
  ]},
  {n:'3',t:'คัดหุ้นและประเมินมูลค่า',items:[
-  ['1X1H_VSNw8Odf4YrU2J3uu88IBSFfdTnh','หุ้นพื้นฐานดี 101','29 หน้า',['บริษัทหาเงินจากอะไร อยู่ใน Circle of Competence ไหม','แหล่งข้อมูล: 10-K, earnings call, IR website']],
-  ['1YR15tSjti65mxxZ3phKsXtpbK7t2sZSZ','Ultimate Fundamental Stock Checklist','37 หน้า',['Story → Number → Value → Risk','multiple ทุกตัวต้องอ่านคู่ตัวแปรขับเคลื่อน เช่น P/E คู่กับการเติบโตของ EPS']],
-  ['1Uh9ZMpfW91v96XEYxyOiEKy-bkNJh8_q','เลือกหุ้นผ่านดัชนี (Index Stock Picking)','26 หน้า',['มองแบบ Top-Down คัดจากหุ้นในดัชนี 5 คำถามคุณภาพธุรกิจ','Position sizing, DCA 3 แบบ และวินัยการขาย 3 เหตุผล']],
-  ['1JfoRVPuvRB3y_Ycls9TGFYXcwQ42yrTB','Value Investing ตามแนว Damodaran','26 หน้า',['3 สไตล์: Screener, Contrarian, Activist','เกณฑ์ Ben Graham, Moat, Margin of Safety']],
-  ['1wzpeihpnQiMXltwWGPozKlvosGNLuwWS','หุ้นปันผล Thesis','9 หน้า',['Yield สูงอาจเป็นกับดัก ดูเงินสดจริง หนี้ และอนาคตธุรกิจ','เคสเทียบ AbbVie กับ Walgreens']],
-  ['1cBNbb5K9HvqZsciGYuUr_eP5e8tV6_Om','SCB Equity Intrinsic Value','11 หน้า',['สอน Dividend Discount Model และ Gordon Growth','คำนวณจริงด้วยตัวเลข SCB']],
-  ['1BBLXvJWXovchSMOYSrXlKIlnVb2ytgWD','Reverse DCF แบบ Terminal-Anchored','4 หน้า',['ไม่เดาราคา แต่ถอดว่าราคาตลาดตอนนี้คาดหวังให้บริษัทโตเท่าไหร่','ทางลัดคิดเสร็จใน 1 นาที เหมาะกับหุ้นเติบโต']]
+  ['1X1H_VSNw8Odf4YrU2J3uu88IBSFfdTnh','หุ้นพื้นฐานดี 101','29 หน้า · 12 บท',
+   ['บริษัทหาเงินจากอะไร ลูกค้าเป็นใคร รายได้มีคุณภาพแค่ไหน','Moat, โอกาสเติบโต, ความเสี่ยง, ผู้บริหาร','Scoring 1–10 และคำตัดสินสุดท้าย'],
+   ['ถ้าอธิบายธุรกิจให้คนทั่วไปฟังไม่ได้ แปลว่ายังไม่เข้าใจพอ (Circle of Competence)','รายได้ที่คาดการณ์ได้มีค่ากว่ารายได้ผันผวน · SaaS ที่ดี LTV:CAC มากกว่า 3 เท่า','Quality checklist: รายได้โตเฉลี่ย 5 ปี > 10%, FCF ดีต่อเนื่อง 3 ปี+, Net Debt/EBITDA < 3 เท่า, margin ทรงตัวหรือขยาย, ROIC > WACC, จำนวนหุ้นไม่เพิ่ม','กฎทอง: ROIC > WACC คือสร้างมูลค่า ถ้า ROIC < WACC โตไปก็ทำลายมูลค่า','Moat 5 แบบ: แบรนด์, Network Effect, ต้นทุนการเปลี่ยน, ต้นทุนต่ำกว่า, ข้อมูล/เทคโนโลยี','Red flag ใน earnings call: เลี่ยงตอบคำถามสำคัญ โทษปัจจัยภายนอก','คำถามสุดท้าย 3 ข้อ: น่าศึกษาต่อไหม, พื้นฐานดีจริงไหม, มือใหม่ควรดูอะไรเพิ่มก่อนซื้อ']],
+  ['1YR15tSjti65mxxZ3phKsXtpbK7t2sZSZ','Ultimate Fundamental Stock Checklist','37 หน้า',
+   ['Story → Number → Value → Risk','multiple ทุกตัวต้องอ่านคู่ตัวแปรขับเคลื่อน','Checklist 15 หมวด + เคส NVIDIA, Meta 2022, Peloton'],
+   ['คู่ที่ต้องอ่านด้วยกัน: P/E กับการเติบโตของ EPS · EV/Sales กับ margin · EV/EBITDA กับ CapEx · P/B กับ ROE · FCF Yield กับคุณภาพเงินสด','Incremental ROIC สำคัญกว่า ROIC เฉลี่ย เพราะบอกว่าเงินลงทุนใหม่คุ้มไหม','Red flag 8 ข้อ เช่น รายได้โตแต่ FCF ไม่โต, EPS โตแต่รายได้แบน, ROIC ต่ำกว่า WACC, Net Debt/EBITDA > 3.5 เท่า, ลูกหนี้โตเร็วกว่ารายได้, ผู้บริหารพลาด guidance ซ้ำ','red flag ตัวเดียวอาจยังไม่ตัดสิน แต่หลายตัวพร้อมกันคือสัญญาณให้หยุด','เคส: NVIDIA แพงแต่อาจสมเหตุสมผล · Meta 2022 หุ้นดีที่ถูกเพราะตลาดกลัวเกิน · Peloton เรื่องสวยแต่ตัวเลขไม่ไหว','Workflow 7 ขั้น: ธุรกิจ → Moat → งบดุล → คุณภาพ → ผู้บริหาร → Reverse DCF → ความเสี่ยงและขนาดไม้']],
+  ['1Uh9ZMpfW91v96XEYxyOiEKy-bkNJh8_q','เลือกหุ้นผ่านดัชนี (Index Stock Picking)','26 หน้า · 7 module',
+   ['มองแบบ Top-Down คัดจากหุ้นในดัชนี','5 คำถามทดสอบคุณภาพธุรกิจโดยไม่ต้องอ่านงบ','Position sizing, DCA 3 แบบ และวินัยการขาย'],
+   ['เริ่มจากดัชนีเพราะเป็นตัวกรองชั้นแรก แต่ยังต้องวิเคราะห์ธุรกิจ (ระวัง survivorship bias)','ดูวัฏจักรเศรษฐกิจก่อน แต่ละช่วงมี sector ที่ได้เปรียบต่างกัน','5 คำถาม เช่น ถ้าบริษัทหายไปพรุ่งนี้ลูกค้าจะเดือดร้อนไหม และคู่แข่งทำแบบเดียวกันได้ง่ายไหม','ขนาดไม้ไม่ได้วัดจากความชอบ แต่จากคุณภาพธุรกิจ ส่วนเผื่อความผิดพลาด และความคาดเดาได้ของกระแสเงินสด','ราคาลง 20% แต่ธุรกิจยังดี: ไม่ควรขาย · thesis เปลี่ยน: ควรขาย · แพงจนผลตอบแทนคาดหวังต่ำ: ทยอยขายได้','เคส NVDA ร่วงราว 65% ในปี 2022 ใช้สอนเรื่องการถือผ่านช่วงร่วงหนัก']],
+  ['1JfoRVPuvRB3y_Ycls9TGFYXcwQ42yrTB','Value Investing ตามแนว Damodaran','26 หน้า',
+   ['3 สไตล์: Passive Screener, Contrarian, Activist','เกณฑ์ Ben Graham, หลักของ Buffett, Moat, Margin of Safety','หลักฐานว่าได้ผลจริงไหม'],
+   ['นิยามของ Damodaran: value investor จ่ายเงินซื้อสินทรัพย์ที่มีอยู่แล้ว ส่วนการเติบโตถือเป็นของแถม','Value screen 4 ตัว: P/BV, P/E, P/S, Dividend Yield ใช้เป็นจุดเริ่มต้น ไม่ใช่คำตอบ','ลอกแบบ Buffett ได้ยาก เพราะมีคนลอกเยอะ ขนาดเงินใหญ่ และความได้เปรียบเฉพาะตัว','หลักฐาน: screen แบบ P/BV หรือ P/E ต่ำให้ผลตอบแทนส่วนเกินในระยะยาว แต่ไม่มีหลักฐานชัดว่ากองทุน Active สาย value ชนะกองดัชนี value','7 บทเรียน: ไม่ใช่แค่ซื้อ P/E ต่ำ, Margin of Safety คือหัวใจ, ต้องถือยาว 5 ปีขึ้นไป, edge มาจากการวิเคราะห์ที่ลึกกว่าคนอื่น']],
+  ['1wzpeihpnQiMXltwWGPozKlvosGNLuwWS','หุ้นปันผล Thesis','9 หน้า',
+   ['Yield สูงอาจเป็นกับดัก','Framework 4 ด่านของหุ้นปันผลคุณภาพ','เคสเทียบ AbbVie กับ Walgreens + template'],
+   ['หุ้นปันผลที่ดีคือหุ้นที่จ่ายปันผลได้โดยไม่ต้องขายอนาคตตัวเอง','4 ด่าน: ธุรกิจยังสร้างเงินสดจริงไหม, FCF พอจ่ายปันผลไหม, งบดุลตึงเกินไปไหม, จ่ายแล้วยังเหลือแรงลงทุนต่อไหม','AbbVie: กำไรบัญชีดูบาง แต่เงินสดจริงยังพอจ่ายปันผล · Walgreens: yield ล่อใจ แต่ FCF ติดลบและธุรกิจถูกกดดัน','Red flag: yield พุ่งเพราะราคาร่วง, FCF cover ต่ำกว่า 1 เท่าต่อเนื่อง, หนี้เพิ่มตอนธุรกิจหดตัว, ต้องกู้หรือขายทรัพย์สินมาจ่ายปันผล']],
+  ['1cBNbb5K9HvqZsciGYuUr_eP5e8tV6_Om','SCB Equity Intrinsic Value','11 หน้า',
+   ['สอน Dividend Discount Model และ Gordon Growth','คำนวณจริงด้วยตัวเลข SCB (ณ ส.ค. 2569)','ปันผล 7% ไม่ได้แปลว่าถูกเสมอไป'],
+   ['สูตร: มูลค่า = ปันผลปีหน้า ÷ (ผลตอบแทนที่ต้องการ − อัตราโต)','การเติบโตไม่ได้มาฟรี: g = สัดส่วนกำไรที่เก็บไว้ × ROE เช่น 20% × 9.7% ≈ 1.94% ต่อปี','อัตราโตระยะยาวต้องไม่เกินอัตราโตของเศรษฐกิจ ถ้า g เข้าใกล้ผลตอบแทนที่ต้องการ มูลค่าจะพุ่งผิดปกติ','ถอดกลับจากราคาตลาดได้ว่าตลาดต้องการผลตอบแทนราว 9.4% ซึ่งใกล้สมมติฐานกรณีฐาน จึงยังไม่เห็น Margin of Safety ชัด','ข้อจำกัด: โมเดลนี้เป็นจุดตั้งต้น ตัวเลขทุกตัวต้องอัปเดตก่อนใช้จริง']],
+  ['1BBLXvJWXovchSMOYSrXlKIlnVb2ytgWD','Reverse DCF แบบ Terminal-Anchored','4 หน้า',
+   ['ไม่เดาราคา แต่ถอดว่าราคาตลาดคาดหวังให้บริษัทโตเท่าไหร่','ทางลัดคิดเสร็จใน 1 นาที เหมาะกับหุ้นเติบโต','ตัวอย่างหุ้น PL'],
+   ['ขั้นตอน: ทบต้น EV วันนี้ด้วย WACC ไป 10 ปี → ถอดเป็นกระแสเงินสดปลายทาง → ถอดเป็นรายได้ที่ต้องมี → หาอัตราโตต่อปี','ตัวอย่าง PL: EV $14.88B, WACC 10%, margin ปลายทาง 25% → ต้องโตราว 42% ต่อปีนาน 10 ปี ขณะที่โตจริงล่าสุดราว 26% = ราคาคาดหวังสูงมาก','ราว 82% ของมูลค่าหุ้นเติบโตอยู่ที่มูลค่าปลายทาง ทางลัดนี้จึงคลาดเคลื่อนไม่มาก','ข้อจำกัด: ไม่เห็นความขัดแย้งระหว่างการโตกับการลงทุนซ้ำ (g = Reinvestment × ROIC) ใช้เป็น “ไฟแดง” ก่อนทำ DCF เต็ม']]
  ]},
  {n:'4',t:'จัดพอร์ตและคุมความเสี่ยง',items:[
-  ['1NYW330bQNnaaDnxlSTMXjHicQITu7jN6','Asset Allocation Playbook','33 หน้า',['คิดแบบผู้จัดสรร: สินทรัพย์แต่ละตัวมีหน้าที่อะไรในพอร์ต','8 รูปแบบการจัดพอร์ต ตัวอย่างพอร์ต 1 ล้านบาทผ่าน ETF']],
-  ['1TWV1DB_nnWSGIvicvgt7v6gkbANNDXol','ETF และกองทุน','44 หน้า',['NAV, Expense ratio, Feeder fund, Hedged/Unhedged','ถือหลายกองไม่ได้แปลว่ากระจายเสี่ยง ต้องดู holdings ซ้อนและ correlation']],
-  ['1SePdnmCMHEcgcKYUTKwVTdLyCizFzobK','Portfolio Risk Management','52 หน้า',['Position sizing, rebalancing, exposure limits, stress test','คนแพ้ตลาดมักเพราะจัดพอร์ตผิด ไม่ใช่เลือกหุ้นผิด']],
-  ['1lPmWq7ZKi-UcwbKUaMGC1tUBhY4FPOm0','วัดความเสี่ยงพอร์ต 101','25 หน้า',['Volatility, Max Drawdown, Sharpe, Sortino, VaR, CVaR','Uncle Point คือจุดที่ใจยอมแพ้ ต้องรู้ก่อนลงทุน']],
-  ['1BWIKfhplrniQO5D0RHDIS3rIp10yiW17','ซื้อทองแบบไหนดี','10 หน้า',['เลือกทองจากหน้าที่ในพอร์ต: กองทุน, ETF/DR, ETF นอก, ทองแท่ง','ถ้ามีหุ้นสหรัฐเยอะอยู่แล้ว ทองแบบ hedged ค่าเงินช่วยกระจายเสี่ยงได้ดีกว่า']]
+  ['1NYW330bQNnaaDnxlSTMXjHicQITu7jN6','Asset Allocation Master Playbook','33 หน้า · 14 Part',
+   ['ถามว่าสินทรัพย์นี้ทำหน้าที่อะไรในพอร์ต ไม่ใช่ซื้ออะไรดี','8 รูปแบบการจัดพอร์ต + ตัวอย่างพอร์ต 5 แบบ','ขั้นสูง: Markowitz, Risk Parity, HRP, Black-Litterman, Monte Carlo'],
+   ['พอร์ตตัวอย่าง: Balanced Core (หุ้นสหรัฐ 35, Nasdaq 15, บอนด์ 25, ทอง 10, REIT 5, เงินสด 10) คาดผลตอบแทนราว 6–7%','Growth Winner Tilt (เพิ่ม Nasdaq และ AI/Semi) คาดราว 8–10% แต่ผันผวน 15–20%','All-Weather Lite (หุ้น 30, บอนด์ 30, ทอง 20, สินค้าโภคภัณฑ์ 10, เงินสด 10) เน้นรอดหลายสภาพตลาด','แบ่งเงินตามเป้าหมาย: เงินฉุกเฉิน, เงินใช้ระยะกลาง, เงินระยะยาว ใช้พอร์ตต่างกัน','Bengen 4% Rule เป็นกรอบคิดเรื่องถอนเงินหลังเกษียณ ไม่ใช่กฎที่ใช้ได้ทุกกรณี','กฎ rebalance: ตามปฏิทิน (6–12 เดือน), เมื่อน้ำหนักเบี่ยงเกิน 5%, ตามความผันผวน, ตาม valuation, เติมเงินสดสำรองคืน','ประโยคจำ: rebalance คือการไม่ปล่อยให้ผู้ชนะตัวเดียวกลายเป็นเจ้าของพอร์ตทั้งหมด']],
+  ['1TWV1DB_nnWSGIvicvgt7v6gkbANNDXol','ETF และกองทุน','44 หน้า',
+   ['NAV, Expense ratio, Feeder fund, Hedged/Unhedged','ถือหลายกองไม่ได้แปลว่ากระจายเสี่ยง','ภาษีและ checklist 10 ข้อก่อนซื้อ'],
+   ['กองทุนไทยซื้อขายที่ NAV วันละครั้งตาม cut-off ส่วน ETF ซื้อขายได้ทั้งวันและมี AP คอยดึงราคาให้ใกล้ NAV','รายงาน SPIVA ชี้ว่ากอง Active ส่วนใหญ่แพ้ดัชนีในระยะยาว','ภาษี (สรุปจากเล่ม): กำไรส่วนต่างกองทุนไทยของบุคคลธรรมดาไม่เสียภาษี ปันผลหัก 10% · ปันผล ETF สหรัฐหัก 15% เมื่อยื่น W-8BEN · ถือสินทรัพย์สหรัฐเกิน $60,000 อาจเข้าภาษีมรดกสหรัฐ','ตัวอย่าง: พอร์ต SPY 40 / QQQ 40 / SOXX 20 มี NVDA แฝงอยู่ราว 7.7% ของพอร์ต','Semiconductor เปรียบเหมือนหุ้นเทคแบบมีเลเวอเรจ ขึ้นแรงลงแรงกว่า','Correlation พุ่งเข้าใกล้ 1 ตอนวิกฤต การกระจายจริงต้องเติมของที่ขับเคลื่อนด้วยปัจจัยต่าง เช่น บอนด์ ทอง หุ้นนอกสหรัฐ','จำไว้: ความเสี่ยงที่อันตรายที่สุดคือความเสี่ยงที่เราคิดว่าไม่มี']],
+  ['1SePdnmCMHEcgcKYUTKwVTdLyCizFzobK','Portfolio Risk Management Playbook','52 หน้า',
+   ['คณิตศาสตร์ของการขาดทุน และขนาดไม้','ทยอยเข้า, rebalance, กระจายตามแหล่งความเสี่ยง','เพดานความเสี่ยง, stress test, ระบบ 1 หน้า'],
+   ['ขาดทุน −20% ต้องกำไร +25% · −50% ต้อง +100% · −80% ต้อง +400% ถึงจะคืนทุน','ความเสียหายต่อพอร์ต = น้ำหนัก × การร่วงของสินทรัพย์ เช่น หุ้นหนัก 10% ร่วง 45% = พอร์ตเสีย 4.5%','เพดานตัวอย่าง (พอร์ต Index + Growth): หุ้นตัวเดียว 8–10%, ธีมเดียว เช่น AI/semis 20–25%, กลุ่มยังไม่มีกำไร 5–8%','เพิ่มเงินเมื่อข้อมูลดีขึ้น ไม่ใช่แค่เพราะราคาลง','ระบบ 1 หน้า: เช็กความพร้อม → นิยามความเสี่ยง → กำหนดขนาด → ทยอยตามข้อมูล → คุมการกระจุก → rebalance → stress test → ทบทวนพฤติกรรม','ความสงบตอนติดลบมาจากระบบที่วางไว้ล่วงหน้า ไม่ใช่จากใจแข็ง']],
+  ['1lPmWq7ZKi-UcwbKUaMGC1tUBhY4FPOm0','วัดความเสี่ยงพอร์ต 101','25 หน้า',
+   ['ผลตอบแทนอย่างเดียวหลอกได้','Volatility, Max Drawdown, Sharpe, Sortino, VaR, CVaR','Uncle Point และ stress test'],
+   ['พอร์ตจำลอง A/B/C ได้ 12% ต่อปีเท่ากัน แต่เส้นทางต่างกันสุดขั้ว พอร์ต A เคยร่วงราว 63%','Volatility Drag: +50% แล้ว −50% สองรอบ เหลือ 56 จาก 100 ทั้งที่ค่าเฉลี่ยเป็น 0%','Uncle Point คือจุดที่ใจยอมแพ้ ถ้า Max Drawdown ลึกกว่านี้ คุณจะขายทิ้งตอนล่างสุด','Lake Ratio วัดว่าพอร์ตจมอยู่ใต้จุดสูงสุดเดิมนานแค่ไหน','ทางแก้ไม่ต้องเปลี่ยนหุ้น: ลดขนาดของเสี่ยงสูงจนผล stress test ไม่ชน Uncle Point']],
+  ['1BWIKfhplrniQO5D0RHDIS3rIp10yiW17','ซื้อทองแบบไหนดี','10 หน้า',
+   ['เลือกทองจากหน้าที่ในพอร์ต ไม่ใช่ผลตอบแทนปีที่แล้ว','กองทุน, ETF ไทย, DR, ETF ต่างประเทศ, ทองแท่ง','Hedged หรือ Unhedged ค่าเงิน'],
+   ['ผลตอบแทนทองของคนไทยเป็นการคูณกันของราคาทองในดอลลาร์กับค่าเงินบาท ทองโลกขึ้น 10% คนไทยอาจได้ไม่ถึง 10%','ถ้ามีหุ้นสหรัฐเยอะอยู่แล้ว ทองแบบ hedged กระจายเสี่ยงได้จริงกว่า · ถ้ารายได้และพอร์ตเป็นบาท ทองแบบ unhedged ช่วยกันบาทอ่อน','การ hedge ค่าเงินไม่ฟรี เมื่อดอกเบี้ยสหรัฐสูงกว่าไทยมักมีต้นทุน','มือใหม่ DCA: กองทุนรวมทอง · ต้องการเทรดระหว่างวัน: ETF ไทยหรือ DR · พอร์ตใหญ่: ETF ต่างประเทศค่าธรรมเนียมต่ำแต่ต้องจัดการภาษี · อยากถือของจริง: ทองแท่ง','หุ้นเหมืองทองและทองมีเลเวอเรจผันผวนกว่าราคาทอง ไม่ควรนับเป็นประกันพอร์ต']]
  ]},
  {n:'5',t:'มองภาพใหญ่และขั้นสูง',items:[
-  ['1PZXGDuU7Fe05Ns03PMaLSiF3JXtRXVLW','โครงสร้างตลาดหุ้นอเมริกา','38 หน้า',['อ่านตลาดจาก Macro → Sector → Company → Value','ตอนนี้ตลาดอยู่ regime ไหน ใครนำ ราคาสะท้อนอะไร']],
-  ['1OFItjHdwabVR61QhU8OIoSb7fh8gM0vi','Macro Playbook for Stock Pickers','37 หน้า',['ตลาด 4 ฤดู: Goldilocks, Reflation, Slowdown, Stagflation','อ่าน Fed Dot Plot, Yield Curve, DXY, ISM PMI แล้วแปลงเป็นสมมติฐาน DCF']],
-  ['1TK0QTXZZRn7gH_UrtKdPRFiMIkC-k4yI','Technical 101 for Thinkers','70 หน้า',['เทคนิคสำหรับนักลงทุนสาย Valuation','อิงแนวคิด Minervini, O’Neil, Weinstein (Stage Analysis), Wyckoff']]
+  ['1PZXGDuU7Fe05Ns03PMaLSiF3JXtRXVLW','โครงสร้างตลาดหุ้นอเมริกา','38 หน้า',
+   ['ตลาดคือสนามตีราคาอนาคต','อ่านตลาดจาก Macro → Sector → Company → Value','Checklist 6 ข้อก่อนสรุปว่าตลาดดีหรือแย่'],
+   ['Passive flow ซื้อหุ้นตามน้ำหนักดัชนี ไม่ได้ดูคุณภาพ','ดัชนีขึ้นไม่ได้แปลว่าหุ้นส่วนใหญ่แข็งแรง ต้องดู breadth','ดอกเบี้ยคือแรงโน้มถ่วงของ valuation · นโยบายรัฐเลือกสนามแข่ง ไม่ได้เลือกหุ้น','6 ข้อ: regime, ดอกเบี้ย, ผู้นำตลาด, breadth, สภาพคล่อง, ความคาดหวังในราคา','คำถามที่ควรถาม: ใครนำตลาด เงินไหลไปทางไหน และราคาสะท้อนอนาคตไปแค่ไหนแล้ว']],
+  ['1OFItjHdwabVR61QhU8OIoSb7fh8gM0vi','Macro Playbook for Stock Pickers','37 หน้า',
+   ['Macro มีไว้ปรับน้ำหนักความน่าจะเป็น ไม่ใช่ทำนาย','ตลาด 4 ฤดูและ sector ที่ได้เปรียบ','แปลง Macro เป็นสมมติฐาน DCF'],
+   ['4 แกน: Growth, Inflation, Policy, Liquidity','Goldilocks → XLK, XLC, XLY, SMH · Reflation → XLE, XLI, XLF, XLB · Slowdown → XLV, XLP, XLU · Stagflation → XLE, XLP, XLV, ทอง','อ่าน Fed Dot Plot, Yield Curve, DXY และองค์ประกอบของ ISM PMI (New Orders คือภาพพรุ่งนี้, Prices Paid คือภาพ margin)','ใช้ Macro ปรับน้ำหนัก ไม่ใช่ All-in/All-out เช่น Core 70% / Tactical 20% / เงินสด 10%','Macro Checklist 8 ข้อ เช่น หุ้นนี้แพ้ดอกเบี้ยขาขึ้นไหม พึ่งตลาดเครดิตไหม และถ้า WACC เพิ่ม 1–2% ยังมี Margin of Safety ไหม']],
+  ['1TK0QTXZZRn7gH_UrtKdPRFiMIkC-k4yI','Technical 101 for Thinkers','70 หน้า · 12 EP',
+   ['เทคนิคสำหรับนักลงทุนสาย Valuation','อิงแนวคิด Minervini, O’Neil, Weinstein, Wyckoff','Checklist Go/No-Go 6 ชั้น'],
+   ['เทคนิคได้ผลเพราะพฤติกรรมมนุษย์ ไม่ใช่เวทมนตร์ และเสริมกับ valuation ไม่ได้แข่งกัน','ดูหลาย timeframe จากใหญ่ไปเล็ก: Weekly หาทิศทาง แล้วค่อยลง Daily','MA stack ที่ดี: ราคา > MA10 > MA21 > MA50 > MA200 และ Trend Template 8 ข้อของ Minervini','Breakout ควรมี volume มากกว่า 1.5 เท่าของค่าเฉลี่ย 50 วัน · pullback ที่ดี volume ต้องลดลง','Stop loss แบบ ATR (ราคาเข้า − 1.5 × ATR) และเสี่ยงไม่เกิน 1–2% ของพอร์ตต่อเทรด','กฎขาย: ปิดใต้ MA50 พร้อม volume สูงให้ออก ปิดใต้ MA200 ออกเด็ดขาด และทยอยขายเป็นชั้น 50/25/25','เข้าเทรดเมื่อ R/R ≥ 2:1 และผ่านเงื่อนไขครบทุกชั้น']]
  ]}
+];
+const subs=[
+ ['1EXmKZGAADD67RKu3Etph-D_iCXTpxHAn','บทเรียนเพิ่ม','PDF 1 ไฟล์ + รูป 3 รูป',
+  ['Fundamental_Session (14 หน้า สไลด์): Portfolio Pyramid 5 ชั้น ตั้งแต่ฐานเงินปลอดภัย สินทรัพย์ป้องกัน รายได้และความมั่นคง แกนเติบโต จนถึงส่วนเก็งกำไร','สอน Forward PEG = Forward P/E ÷ อัตราโต EPS 5 ปี: หุ้นที่ P/E สูงกว่าอาจสมเหตุสมผลกว่าถ้าโตเร็วกว่ามาก','ก่อนเชื่อ EPS โต 50% ให้เช็ก 3 ข้อ: รายได้โตจริงไหม, margin ดีขึ้นไหม, EPS โตเพราะซื้อหุ้นคืนหรือเปล่า','มีแบบทดสอบ Investor DNA 40 ข้อ และรูปการบ้าน/แบบประเมินหุ้นปันผล (ไม่ได้สรุปรายละเอียดรูป)'],''],
+ ['1lAvo4mm7NgaG-HaDBCHxih8olZ4nwnnB','ไฟล์หาราคาเป้าหมายหุ้น','เครื่องมือ 3 ไฟล์',
+  ['คลิปวิธีใช้ไฟล์ (วิดีโอ ไม่ได้ดู)','Google Sheet แม่แบบหาราคาเป้าหมายจาก multiple และการเติบโต 5 ปี (ตัวอย่าง NVDA)','reverse_dcf_Template.xlsx สำหรับทำ Reverse DCF เอง ใช้คู่กับคู่มือ Reverse DCF ในสถานี 3'],''],
+ ['1M8eJCITJL-dd094DwjNLkmbSZp6FKNA9','สกิลจัดพอร์ต','ไฟล์ข้อความ + zip',
+  ['PORTFOLIO X-RAY v2 คือชุดคำสั่ง (prompt) สำหรับให้ Claude วิเคราะห์พอร์ต: ใส่ ticker กับน้ำหนัก เงินลงทุน ระยะเวลา และ drawdown ที่รับได้','กฎที่ตั้งไว้: ห้ามใช้ตัวเลขอดีตถ้าไม่มีข้อมูลราคาจริง ต้องติดป้ายทุกตัวเลขว่าเป็นข้อมูลจริง ตัวแทน สมมติฐาน หรือผลจำลอง','อธิบาย 2 ชั้นเสมอ: ภาษาบ้านๆ ก่อน แล้วค่อยเป็นตัวเลขเทคนิค และแปลงความเสี่ยงเป็นเงินบาทจริง'],''],
+ ['1MC_5681U4UH7GS862V8uoFq7F9kEKr46','สกิล Daily trade option','PDF 2 ไฟล์ (52 + 21 หน้า)',
+  ['BTC Daily Short Premium Master Playbook: ขาย option BTC รายวันบน Bybit โดยให้ AI ช่วยวิเคราะห์จากภาพหน้าจอ 5 ภาพ','แนวคิดหลัก: IV ของ crypto มักสูงกว่า HV จึงเป็น edge ของคนขาย · อ่าน OI กับราคาร่วมกัน · ดู funding rate และ liquidation','กฎที่ระบุ: ตรวจ 8 ข้อก่อนเปิดทุกเทรด, ห้ามเทรด 7 กรณี, ตั้ง stop ไว้ที่ขาดทุน 2 เท่าของ premium, เสี่ยงไม่เกิน 2–3% ต่อเทรด','AI Commands Pack: system prompt และคำสั่งพร้อมใช้รายวันสำหรับระบบนี้','ผู้เขียนบอกว่ากฎมาจากการเทรดจริง 13 วัน ถือเป็นกลยุทธ์ความเสี่ยงสูง ไม่เหมาะกับมือใหม่'],'risk'],
+ ['1MyxXe0c2zPiS59eR49iAvMouvx1STmem','File PEG + Reverse DCF','วิดีโอ 1 ไฟล์',
+  ['คลิปสอน PEG และ Reverse DCF (วิดีโอ ไม่ได้ดู) เนื้อหาน่าจะต่อจากคู่มือ Reverse DCF และ Fundamental_Session'],''],
+ ['14y6ruMvknbx1MjjDK9Jywz8h23a5cBvy','Option Strategy 12 Chapter','PDF 1 ไฟล์ + รูป 2 รูป',
+  ['Short option.pdf (22 หน้า สไลด์ Webull Master Class): สร้างกระแสเงินสดด้วย Cash-Secured Put และ Covered Call (เปรียบเทียบกับการขายสิทธิ์ซื้อคอนโด)','การบ้าน 4 คำถามก่อนซื้อหุ้น: รายได้โตจากอะไร, กำไรหรือยัง, ผู้บริหารใช้เงินยังไง, valuation ด้วย Reverse DCF','เคส Rocket Lab (RKLB): ไล่ราคาเป็นขั้นแล้วดูว่าแต่ละราคาต้องโตกี่ % ต่อปี','ส่วนรูปในโฟลเดอร์เป็นประกาศขายไฟล์ “Option 12 Chapters” แยกต่างหาก ไฟล์นั้นไม่ได้อยู่ในโฟลเดอร์นี้'],''],
+ ['19dg3hkelQ9dmuL3SaI8Cns32RoVnFl5l','Series ทองคำ','PDF 3 เล่ม (เล่ม 1–3 จาก 8)',
+  ['เล่ม 1 เงิน ดอลลาร์ และทอง: ทองไม่มีกระแสเงินสดแต่มีค่าเพราะทำหน้าที่ทางการเงินบางอย่าง ทองต้องแข่งกับ real yield ของพันธบัตร และเล่าประวัติจาก gold standard ถึงระบบลอยตัวปี 1973','สัดส่วนดอลลาร์ในทุนสำรองโลกลดจากราว 72% (2001) เหลือราว 57% (2025) และ de-dollarization มีหลายแบบ อย่าเหมารวม','เล่ม 2 ราคาทองเกิดขึ้นยังไง: ตลาด London OTC, allocated vs unallocated, COMEX futures, ETF, การให้ยืมทองของธนาคารกลาง และราคาแยกกันตอนวิกฤต','เล่ม 3 อะไรขับราคาทอง 8 ตัว: real yield, ดอลลาร์, เงินเฟ้อที่ผิดคาด, การคลัง, ETF flow, positioning, ภูมิรัฐศาสตร์, วิกฤตสภาพคล่อง + checklist อ่านทองรายวัน 7 ขั้น','ผู้เขียนเปิดให้สมทบ 29 บาทสำหรับทั้งชุดแบบสมัครใจ ไม่กระทบสิทธิ์การอ่าน'],''],
+ ['1YRxepGv8BKZvroz5b-FH3_xAdne34F9M','Stock course 101','PDF 3 ไฟล์ + รูป 1 รูป',
+  ['สไลด์คอร์ส US Stock Complete Course 101 (ALT+ Education) วันที่ 1–3 · Day 1 ไฟล์ใหญ่เกินกว่าจะเปิดดูได้ จึงไม่ได้สรุป','Day 2 (45 หน้า): backtest 10 ปี พอร์ต SPY 50 / GLD 30 / BTC 20 ถือเฉยๆ ได้ CAGR ราว 40.7% แต่เคยร่วง 73.6% ส่วน rebalance ทุก 6 เดือนได้ราว 32% ร่วงลึกสุดราว 38.4% และ Sharpe ดีกว่า','Day 2 ยังสอน Volatility, Max Drawdown, Sharpe, Calmar ratio, การเริ่มวิเคราะห์หุ้น 1 ตัว และ Stage Analysis ของ Weinstein (ดูกราฟ Week กับ SMA 30 สัปดาห์)','Day 3 (39 หน้า): แบบทดสอบหาพอร์ตที่เหมาะกับตัวเอง, ตัดสินใจซื้อ/รอ/ผ่านจาก Stage Analysis + DCF, พื้นฐาน option และเครื่องมือ PEG Lab, Reverse DCF, DCF shortcut บนเว็บของผู้เขียน'],'']
 ];
 const chs=[
  [250,'4:10','รู้จักสินทรัพย์หลัก','หุ้นคือการเป็นเจ้าของธุรกิจจริง ไม่ใช่การพนัน เทียบผลตอบแทนหุ้น ทอง Bitcoin ในอดีต'],
@@ -176,24 +249,26 @@ const chs=[
  [9980,'2:46:20','คำแนะนำปิดท้าย','ไม่ไล่ซื้อหุ้นที่พุ่งมาแล้ว จำกัดสัดส่วนหุ้นเล็ก เข้าใจธุรกิจและงบก่อนตัดสินใจ']
 ];
 const cw=[
- ['ตัวเลขในคู่มือบางส่วนเป็นตัวอย่างสมมติ','ผู้เขียนติดป้ายไว้เอง เช่นในเล่ม Risk Management ให้ใช้เป็นกรอบคิด ไม่ใช่ข้อมูลตลาดจริง'],
- ['ภาษีและค่าธรรมเนียมเปลี่ยนได้','เรื่องภาษีหุ้นต่างประเทศ กองทุน และสิทธิลดหย่อน ควรเช็กกับแหล่งทางการก่อนทุกครั้ง'],
- ['หุ้นรายตัวในคลิปเป็นตัวอย่าง','การยกชื่อหุ้น เช่น AMD หรือ Costco เป็นการสอนวิธีคิด ไม่ใช่คำแนะนำให้ซื้อ']
+ ['ตัวเลขหลายส่วนเป็นตัวอย่างสมมติ','ผู้เขียนติดป้ายไว้เอง เช่น พอร์ตจำลองในเล่ม Risk ใช้เป็นกรอบคิด ไม่ใช่ข้อมูลตลาดจริงหรือผลตอบแทนคาดการณ์'],
+ ['ภาษีและค่าธรรมเนียมเปลี่ยนได้','เรื่องภาษีเงินได้จากต่างประเทศ ภาษีปันผล ภาษีมรดกสหรัฐ และสิทธิลดหย่อน ควรเช็กกับแหล่งทางการก่อนทุกครั้ง'],
+ ['หุ้นรายตัวเป็นตัวอย่างการสอน','การยกชื่อหุ้น เช่น NVDA, AMD, SCB, RKLB หรือ Costco เป็นการสอนวิธีคิด ไม่ใช่คำแนะนำให้ซื้อ'],
+ ['ขาย option รายวันเสี่ยงสูงมาก','ระบบ BTC Daily Short Premium อิงประสบการณ์ 13 วัน ขาดทุนได้เร็วและมาก ไม่เหมาะกับคนที่ยังไม่เข้าใจ option และเลเวอเรจ']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>a.map(p=>`<li>${esc(p)}</li>`).join('');
 document.getElementById('tl').innerHTML=tl.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
-document.getElementById('stages').innerHTML=stages.map(s=>`<div class="stage"><h3><span>${s.n}</span>${esc(s.t)}</h3><div class="grid">${s.items.map(([id,name,pg,pts])=>`<article class="card"><h3><a href="${D+id}/view">${esc(name)}</a></h3><div class="tag">${esc(pg)}</div><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></article>`).join('')}</div></div>`).join('');
+document.getElementById('stages').innerHTML=stages.map(s=>`<div class="stage"><h3><span>${s.n}</span>${esc(s.t)}</h3><div class="grid">${s.items.map(([id,name,pg,pts,deep])=>`<article class="card"><h3><a href="${D+id}/view">${esc(name)}</a></h3><div class="tag">${esc(pg)}</div><ul>${li(pts)}</ul><details><summary>อ่านสรุปละเอียด</summary><div class="in"><ul>${li(deep)}</ul></div></details></article>`).join('')}</div></div>`).join('');
+document.getElementById('sublist').innerHTML=subs.map(([id,name,kind,pts,flag])=>`<article class="card"><h3><a href="${F+id}">${esc(name)}</a>${flag?'<span class="pill risk">เสี่ยงสูง</span>':''}</h3><div class="tag">${esc(kind)}</div><ul>${li(pts)}</ul></article>`).join('');
 document.getElementById('chs').innerHTML=chs.map(([s,t,h,p])=>`<div class="ch"><a class="t" href="https://youtu.be/4f4iFuIJ2GU?t=${s}">${t}</a><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 document.getElementById('cw').innerHTML=cw.map(([a,b])=>`<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('');
-const subs=[['1EXmKZGAADD67RKu3Etph-D_iCXTpxHAn','บทเรียนเพิ่ม'],['1lAvo4mm7NgaG-HaDBCHxih8olZ4nwnnB','ไฟล์หาราคาเป้าหมายหุ้น'],['1M8eJCITJL-dd094DwjNLkmbSZp6FKNA9','สกิลจัดพอร์ต'],['1MC_5681U4UH7GS862V8uoFq7F9kEKr46','สกิล Daily trade option'],['1MyxXe0c2zPiS59eR49iAvMouvx1STmem','File PEG + Reverse DCF'],['14y6ruMvknbx1MjjDK9Jywz8h23a5cBvy','Option Strategy 12 Chapter'],['19dg3hkelQ9dmuL3SaI8Cns32RoVnFl5l','Series ทองคำ'],['1YRxepGv8BKZvroz5b-FH3_xAdne34F9M','Stock course 101']];
-document.getElementById('subs').innerHTML=subs.map(([id,n])=>`<a href="${F+id}">${esc(n)}</a>`).join(' · ');
 const names=['เริ่มจากศูนย์','อ่านงบ','คัดหุ้น + มูลค่า','จัดพอร์ต + ความเสี่ยง','ภาพใหญ่ + ขั้นสูง'];
+const counts=stages.map(s=>s.items.length);
 const svg=document.getElementById('map');
-const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,narrow=W<560;const pad=narrow?40:70;const pts=names.map((n,i)=>{const x=pad+i*(W-2*pad)/(names.length-1);const y=H*0.55+(i%2?-1:1)*H*(narrow?0.12:0.16);return[x,y]});
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,narrow=W<560;const pad=narrow?40:70;const pts=names.map((n,i)=>[pad+i*(W-2*pad)/(names.length-1),H*0.55+(i%2?-1:1)*H*(narrow?0.12:0.16)]);
  let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];const mx=(a+c)/2;d+=` C${mx},${b} ${mx},${e} ${c},${e}`}
- const counts=stages.map(s=>s.items.length);
+ const r=narrow?15:22;
  svg.innerHTML=`<path d="${d}" fill="none" stroke="var(--rule)" stroke-width="${narrow?10:16}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--slate)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`+
- pts.map(([x,y],i)=>{const up=i%2;const ly=up?y-(narrow?34:44):y+(narrow?44:54);return `<a href="#path"><circle cx="${x}" cy="${y+3}" r="${narrow?15:22}" fill="rgba(0,0,0,.18)"/><circle cx="${x}" cy="${y}" r="${narrow?15:22}" fill="${i==0?'var(--red)':'var(--ink)'}"/><circle cx="${x-5}" cy="${y-6}" r="${narrow?4:6}" fill="rgba(255,255,255,.35)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${narrow?14:18}" font-weight="700" fill="var(--bg)">${i+1}</text>${narrow?'':`<text x="${x}" y="${ly}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${names[i]}</text><text x="${x}" y="${ly+19}" text-anchor="middle" font-size="13" fill="var(--mute)">${counts[i]} คู่มือ</text>`}</a>`}).join('')+
+ pts.map(([x,y],i)=>{const ly=i%2?y-(narrow?34:44):y+(narrow?44:54);return `<a href="#path"><circle cx="${x}" cy="${y+3}" r="${r}" fill="rgba(0,0,0,.18)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${i==0?'var(--red)':'var(--ink)'}"/><circle cx="${x-5}" cy="${y-6}" r="${narrow?4:6}" fill="rgba(255,255,255,.35)"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${narrow?14:18}" font-weight="700" fill="var(--bg)">${i+1}</text>${narrow?'':`<text x="${x}" y="${ly}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${names[i]}</text><text x="${x}" y="${ly+19}" text-anchor="middle" font-size="13" fill="var(--mute)">${counts[i]} คู่มือ</text>`}</a>`}).join('')+
  `<text x="${pad-10}" y="30" font-size="14" fill="var(--mute)">${narrow?'เส้นทาง 5 สถานี (ดูรายละเอียดด้านล่าง)':'เส้นทางเรียน: จากศูนย์ ถึงประเมินมูลค่าและภาพใหญ่'}</text>`};
 const ro=new ResizeObserver(draw);ro.observe(svg);
 }
